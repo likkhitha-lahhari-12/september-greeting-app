@@ -1,0 +1,101 @@
+:root {
+  --bg1: #fff6e5;
+  --bg2: #ffd6a5;
+  --ink: #6b3d19;
+  --accent: #a0501c;
+}
+
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; margin: 0; }
+body { font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial; color: var(--ink); }
+
+.app {
+  position: relative;
+  min-height: 100%;
+  overflow: hidden;
+}
+
+.bg-gradient {
+  position: absolute; inset: 0;
+  background: radial-gradient(1200px 800px at 80% -10%, var(--bg2), transparent),
+              radial-gradient(1000px 900px at -10% 20%, #ffe7c8, transparent),
+              linear-gradient(160deg, var(--bg1), #ffe9d1);
+  filter: saturate(1.05);
+}
+
+/* card */
+.card {
+  position: relative;
+  z-index: 2;
+  max-width: 680px;
+  margin: 10vh auto 0;
+  background: rgba(255,255,255,0.66);
+  backdrop-filter: blur(6px);
+  border: 1px solid #f7d9b6;
+  border-radius: 20px;
+  padding: 28px;
+  box-shadow: 0 10px 30px rgba(238, 127, 52, 0.2);
+  text-align: center;
+}
+
+.title {
+  margin: 0 0 6px;
+  font-size: 2.2rem;
+  letter-spacing: 0.3px;
+}
+
+.subtitle {
+  margin: 0 0 18px;
+  opacity: 0.8;
+}
+
+.btn {
+  background: var(--accent);
+  color: white;
+  border: 0;
+  padding: 12px 18px;
+  border-radius: 14px;
+  font-size: 1rem;
+  cursor: pointer;
+  box-shadow: 0 6px 14px rgba(238, 127, 52, 0.35);
+}
+.btn:hover { filter: brightness(1.03); }
+
+.blessing {
+  margin-top: 16px;
+  font-size: 1.1rem;
+}
+
+/* leaves */
+.leaves {
+  position: absolute; inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+.leaf {
+  position: absolute;
+  top: -3rem;
+  font-size: 1.6rem;
+  animation-name: fall, sway;
+  animation-timing-function: linear, ease-in-out;
+  animation-iteration-count: infinite, infinite;
+}
+@keyframes fall {
+  0%   { transform: translateY(-10vh) rotate(0deg); opacity: 0; }
+  10%  { opacity: 1; }
+  100% { transform: translateY(110vh) rotate(360deg); opacity: 0.7; }
+}
+@keyframes sway {
+  0%,100% { margin-left: 0; }
+  50%     { margin-left: 40px; }
+}
+
+.foot {
+  position: fixed;
+  bottom: 10px; left: 0; right: 0;
+  text-align: center;
+  font-size: 0.9rem;
+  opacity: 0.7;
+  z-index: 2;
+}

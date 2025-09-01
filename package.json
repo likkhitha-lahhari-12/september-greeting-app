@@ -1,0 +1,37 @@
+{
+  "name": "september-greeter",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+  "dev:web": "vite",
+  "dev": "concurrently -k \"vite\" \"wait-on http://localhost:5173 && electron .\"",
+  "build": "vite build",
+  "preview": "vite preview",
+  "electron": "electron .",
+  "dist": "vite build && electron-builder -mwl"
+},
+"main": "electron/main.cjs"
+,
+  "dependencies": {
+    "framer-motion": "^12.23.12",
+    "react": "^19.1.1",
+    "react-confetti": "^6.4.0",
+    "react-dom": "^19.1.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.33.0",
+    "@types/react": "^19.1.10",
+    "@types/react-dom": "^19.1.7",
+    "@vitejs/plugin-react": "^5.0.0",
+    "concurrently": "^9.2.1",
+    "electron": "^37.4.0",
+    "electron-builder": "^26.0.12",
+    "eslint": "^9.33.0",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "eslint-plugin-react-refresh": "^0.4.20",
+    "globals": "^16.3.0",
+    "vite": "^7.1.2",
+    "wait-on": "^8.0.4"
+  }
+}
